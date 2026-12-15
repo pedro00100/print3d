@@ -2,7 +2,7 @@
 # TOOL T00 catalog | Lists every reusable tool, knowledge file and skill script with ID + purpose + usage by reading only 2 header lines each
 # USE: python3 -I ~/3d-lab/tools/catalog.py [keyword]  | IN: optional keyword (case-insensitive) | OUT: one line per item + next free IDs
 import os, re, sys
-LAB = os.environ.get("LAB3D", os.path.expanduser("~/3d-lab")); SK = os.path.expanduser("~/.claude/skills/diseno-3d-imprimible")
+LAB = os.environ.get("LAB3D", os.path.expanduser("~/3d-lab")); SK = os.path.join(LAB, "plugin/skills/design")
 DIRS = [(f"{LAB}/tools", "tool"), (f"{LAB}/knowledge", "kb"), (f"{SK}/scripts", "skill-script"), (f"{SK}/assets", "skill-asset"), (f"{SK}/references", "skill-ref")]
 HEAD = re.compile(r'(?:TOOL|KB|ASSET|REF)\s+([A-Z]\d{2})\s+(\S+)\s*\|\s*(.*?)\s*(?:-->|",?)?\s*$')
 USE = re.compile(r'USE:\s*(.*?)\s*(?:-->|",?)?\s*$')
