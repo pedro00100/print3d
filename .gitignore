@@ -1,0 +1,6 @@
+projects/*/*.stl
+projects/*/*.png
+projects/*/*.inp
+projects/*/*.frd
+projects/*/*.dat
+__pycache__/

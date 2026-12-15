@@ -1,0 +1,8 @@
+#!/bin/sh
+# Run a command inside the 3D lab. Usage:  ./lab [--in <part>] sculta eval ... | ./lab --in <part> python3 /tools/<tool>.py ...
+# Mounts: projects->/work (rw), tools->/tools (ro), knowledge->/knowledge (ro). No network, no privileges. LAB_NET=1 enables network.
+DIR=$(cd "$(dirname "$0")" && pwd); WD=/work
+[ "$1" = "--in" ] && { WD=/work/$2; shift 2; }
+NET=none; [ "${LAB_NET:-0}" = 1 ] && NET=slirp4netns
+exec podman run --rm -i --network="$NET" --cap-drop=all --security-opt=no-new-privileges --userns=keep-id \
+  -v "$DIR/projects:/work:Z" -v "$DIR/tools:/tools:ro,Z" -v "$DIR/knowledge:/knowledge:ro,Z" -w "$WD" localhost/3dlab:latest "$@"

@@ -1,0 +1,14 @@
+{
+  "_kb": "KB K05 printer_profiles | Machine+material calibration (hole shrink, fit clearances, bed, min wall, material properties) read by tools/printer_profile.py",
+  "_use": "USE: update after every measurement (date + status); never hard-code shrink in a part script",
+  "default": "p1s-petg-0.4",
+  "profiles": {
+    "p1s-petg-0.4": {
+      "printer": "Bambu Lab P1S", "material": "PETG", "nozzle": 0.4,
+      "bed": [256, 256, 256], "density_g_cm3": 1.27, "min_wall": 1.2,
+      "hole_shrink": {"diam": 0.36, "flat": 0.27, "ref_feature_mm": 3.0, "date": "2026-12-15", "status": "unvalidated (1 measurement)"},
+      "fits": {"press": -0.05, "slip": 0.10, "running": 0.20, "loose": 0.30, "status": "starting values, NOT calibrated"},
+      "material_props": {"E_MPa": 2000, "nu": 0.38, "allow_repeated_MPa": 15, "status": "assumed, not measured"}
+    }
+  }
+}

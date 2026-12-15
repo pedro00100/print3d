@@ -1,0 +1,10 @@
+{"_asset": "ASSET A03 part_fea_config_template | JSON config for tools/fea_run.py (T05): clamp, loads, zones. USE: copy as fea.json, set stl/selectors; ./lab --in <part> python3 /tools/fea_run.py fea.json",
+ "name": "run1", "stl": "part.stl",
+ "material": {"E": 2000, "nu": 0.38, "allow": 15},
+ "mesh": {"max": 1.5, "min": 0.5},
+ "clamp": [{"box": [[-1, -1, -1], [0.01, 11, 11]]}],
+ "loads": [{"sel": {"box": [[99.99, -6, -1], [101, 6, 11]]}, "force": [0, 0, -10]},
+           {"sel": {"cyl": {"axis": "z", "center": [0, 0], "rmin": 0, "rmax": 5, "hmin": 0, "hmax": 3}}, "torque": {"Nmm": 100, "axis": "z", "center": [0, 0]}}],
+ "zones": [{"name": "root", "sel": {"box": [[0, -6, -1], [10, 6, 11]]}},
+           {"name": "ring example", "sel": {"expr": "z<=5 and 6<r<12"}}],
+ "_notes": "selectors AND their keys: box [[x0,y0,z0],[x1,y1,z1]] | cyl{axis,center,rmin,rmax,hmin,hmax} | expr (x,y,z,r, math funcs). Clamp/load/zone selectors act on mesh nodes (clamp/load) or element centroids (zones). Remove the unused load. Load zones and clamp are excluded from zones to avoid singularities. 'allow' is the allowable stress for the admissible-load-factor line."}
