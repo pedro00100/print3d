@@ -1,6 +1,12 @@
-projects/*/*.stl
-projects/*/*.png
-projects/*/*.inp
-projects/*/*.frd
-projects/*/*.dat
+# Only the skill/plugin and what it needs are versioned. Everything else is ignored.
+projects/
+*.stl
+*.png
+*.inp
+*.frd
+*.dat
+*.sta
+*.cvg
+*.12d
 __pycache__/
+.meta

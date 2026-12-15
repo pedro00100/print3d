@@ -1,5 +1,5 @@
 ---
-name: diseno-3d-imprimible
+name: design
 description: Design, replicate, fix, lighten and validate ANY 3D-printable CAD part (brackets, enclosures, gears, couplings, shafts, adapters, mounts; PETG/PLA on FDM printers such as Bambu P1S) with AI, using Sculta (modeling) and CalculiX+Gmsh (stress) in the podman container ~/3d-lab, with global ready-made tools and a knowledge base that improves with every part. Use ALWAYS when the user asks to model, design, adjust, scale, replicate from measurements/photo/STL, lighten, check printability or simulate a part for 3D printing (tolerances, fits, shrink compensation, STL/3MF/STEP, Sculta, CalculiX, Gmsh), even if the skill is not named. Also use when invoked with no task (resume where we left off), to record a 3D learning, or to compact the accumulated knowledge.
 ---
 

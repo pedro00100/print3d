@@ -1,1 +1,1 @@
-{"name":"lab3d-local","owner":{"name":"local"},"plugins":[{"name":"lab3d","source":"./plugin","description":"Printable 3D design skill for the ~/3d-lab"}]}
+{"name":"print3d-local","owner":{"name":"local"},"plugins":[{"name":"print3d","source":"./plugin","description":"Printable 3D design skill for the ~/3d-lab"}]}
