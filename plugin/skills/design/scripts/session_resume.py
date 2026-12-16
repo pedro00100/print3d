@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
 # TOOL S01 session_resume | Startup in <20 lines: learnings status, recent parts, current part goal, unanswered unknowns, pending, last version
-# USE: python3 -I session_resume.py [part]  (no arg = newest part)  | OUT: short text; run first on every skill invocation
+# USE: cd <CAD workspace>; python3 -I session_resume.py [part]  (workspace = current dir; no arg = this folder if it has notes.md, else newest part subfolder)  | OUT: short text; run first on every skill invocation
 """Session resume in <20 lines: learnings status, recent parts, current part goal, unanswered unknowns, pending items.
 Usage: session_resume.py [part-name]   (default: most recently modified part). Standard library only."""
 import os, subprocess, sys, datetime
-LAB = os.environ.get("LAB3D", os.path.expanduser("~/3d-lab")); P = os.path.join(LAB, "projects")
+P = os.getcwd()   # workspace = current directory; each part is a subfolder with its own notes.md (its state)
 here = os.path.dirname(os.path.abspath(__file__))
 print(subprocess.run([sys.executable, "-I", os.path.join(here, "learnings_manage.py"), "status"], capture_output=True, text=True).stdout.strip())
 parts = []
-if os.path.isdir(P):
+if os.path.exists(os.path.join(P, "notes.md")): parts, P = [(os.path.getmtime(os.path.join(P, "notes.md")), os.path.basename(P))], os.path.dirname(P)   # cwd is itself a part
+else:
     for d in os.listdir(P):
-        dp = os.path.join(P, d)
-        if os.path.isdir(dp): parts.append((max([os.path.getmtime(os.path.join(dp, f)) for f in os.listdir(dp)] + [os.path.getmtime(dp)]), d))
+        n = os.path.join(P, d, "notes.md")
+        if os.path.exists(n): parts.append((os.path.getmtime(n), d))
 parts.sort(reverse=True)
-if not parts: sys.exit("No parts yet -> ask the user what to design, then run part_new.sh <name>.")
-print("Parts (newest first): " + ", ".join(f"{d} ({datetime.date.fromtimestamp(m)})" for m, d in parts[:5]))
+if not parts: sys.exit("No parts in this folder -> ask the user what to design, then run part_new.sh <name> here (or cd to the CAD workspace).")
+print(f"Workspace: {P}\nParts (newest first): " + ", ".join(f"{d} ({datetime.date.fromtimestamp(m)})" for m, d in parts[:5]))
 name = sys.argv[1] if len(sys.argv) > 1 else parts[0][1]
 notes = os.path.join(P, name, "notes.md")
 if not os.path.exists(notes): sys.exit(f"{name}: no notes.md -> create it from assets/part_notes_template.md.")

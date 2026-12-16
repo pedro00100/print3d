@@ -21,16 +21,16 @@ Internal artifacts (skill, knowledge, notes, scripts, comments, script output): 
 ## Self-describing files (rule for everything in this system)
 Every file starts with a header in its first lines: `TOOL|KB|ASSET|REF <ID> <name> | <purpose>` + `USE: ... | IN: ... | OUT: ...` (`#` in py/sh, `<!-- -->` in md, `"_kb"` in json). Filenames say the function. **Never open a file to learn what it is: run `python3 -I ~/3d-lab/tools/catalog.py [keyword]`** (reads 2 lines per file; lists tools, knowledge, skill scripts/assets/refs; flags files without header; prints next free IDs). IDs: T tools (`~/3d-lab/tools`, run via `./lab` at `/tools`), K knowledge, S skill scripts, A assets, R references.
 
-## Layout (`~/3d-lab`)
-- `projects/<part>/` — everything specific to one part (`notes.md`, `gen.py`, `fea.json`, `.sculta`, `.stl`, results). Edits to one part touch nothing global.
-- `tools/` — global ready-made tools (T00-T06...). `knowledge/` — K01 learnings, K02 Sculta, K03 FEA recipe, K04 print rules, K05 printer_profiles.json (measured calibration).
-- `./lab [--in <part>] <cmd>`: container, no network; mounts projects->/work, tools->/tools (ro), knowledge->/knowledge (ro). `update.sh` updates it; Sculta only moves to a reviewed commit. Scratch goes in /tmp.
-- Skill = workflow + templates only; never store part data here.
+## Layout and state (global skill, local memory)
+- **Global (this repo `~/3d-lab`, generic only, no project data)**: `tools/` T00-T06..., `knowledge/` K01 learnings, K02 Sculta, K03 FEA recipe, K04 print rules, K05 printer_profiles.json (machine calibration), `lab` launcher, `Containerfile`, this skill.
+- **Local (the user's CAD workspace = the CURRENT directory)**: one subfolder per part, created with `sh <skill base dir>/scripts/part_new.sh <name>`. Each part folder is self-contained and holds ITS OWN memory/state: `notes.md` (goal, dimensions, tolerances, unknowns, decisions, versions, pending), `gen.py`, `fea.json`, `.sculta`, `.stl`, results. Never write part state, dimensions or history to the global repo, to this skill, or to Claude memory. Work in the current folder; if it is `$HOME` or unclear, ask where the CAD workspace is.
+- Multi-part assemblies: the assembly folder keeps `notes.md` + `master.py` (shared dimensions); one numbered subfolder per module (`calibration/ print/ source/ views/`); print calibration pieces before the final ones.
+- `./lab [--in <part>] <cmd>` (run from the workspace): container, no network; mounts the CURRENT dir->/work, tools->/tools (ro), knowledge->/knowledge (ro). `update.sh` updates it; Sculta only moves to a reviewed commit. Scratch goes in /tmp.
 
 ## Start (cheap, always)
-1. `python3 -I <skill base dir>/scripts/session_resume.py [part]` (base dir = shown when the skill loads) (S01).
+1. From the workspace: `python3 -I <skill base dir>/scripts/session_resume.py [part]` (S01; base dir shown when the skill loads). It reads only the local `notes.md` files of the current folder.
    **Invoked with no task = this is the whole startup**: in <=5 Spanish lines say which part, state, pending, data needed; ask whether to continue or start a new one.
-2. New part: `sh scripts/part_new.sh <name>` (S03). If status says COMPACT, compact after the task.
+2. New part: `sh <skill base dir>/scripts/part_new.sh <name>` (S03, creates it in the current folder). If status says COMPACT, compact after the task.
 3. Before writing ANY code: `catalog.py <keyword>`. Load knowledge only as needed: `learnings_manage.py show <tags>`; K02 only for Sculta syntax, K03 only for FEA, K04 for tolerances.
 
 ## Workflow
